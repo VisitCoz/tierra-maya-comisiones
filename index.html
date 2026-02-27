@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>🐝 Tierra Maya - Comisiones</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐝</text></svg>">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0F172A; --bg2: #1E293B; --bg3: #334155;
+  --honey: #F59E0B; --honey2: #D97706; --honey3: #92400E;
+  --green: #10B981; --red: #EF4444; --blue: #3B82F6;
+  --text: #F1F5F9; --text2: #94A3B8; --text3: #64748B;
+  --radius: 16px; --shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+.screen { display: none; min-height: 100vh; padding: 20px; padding-bottom: 100px; max-width: 480px; margin: 0 auto; }
+.screen.active { display: block; }
+
+/* ── HEADER ── */
+.header { text-align: center; padding: 20px 0; }
+.header h1 { font-size: 24px; font-weight: 700; }
+.header .subtitle { color: var(--text2); font-size: 14px; margin-top: 4px; }
+.logo { font-size: 48px; margin-bottom: 8px; }
+
+/* ── CARDS ── */
+.card { background: var(--bg2); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.card-title { font-size: 13px; color: var(--text2); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; }
+.card-value { font-size: 32px; font-weight: 800; }
+.card-small { font-size: 14px; color: var(--text2); margin-top: 4px; }
+.card-row { display: flex; gap: 12px; }
+.card-row .card { flex: 1; }
+.card-highlight { border: 1px solid var(--honey); background: linear-gradient(135deg, var(--bg2), var(--honey3)); }
+
+/* ── PIN PAD ── */
+.pin-display { display: flex; justify-content: center; gap: 12px; margin: 30px 0; }
+.pin-dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--text3); transition: all 0.2s; }
+.pin-dot.filled { background: var(--honey); border-color: var(--honey); transform: scale(1.1); }
+.pin-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 280px; margin: 0 auto; }
+.pin-btn { background: var(--bg2); border: none; color: var(--text); font-size: 24px; font-weight: 600; height: 64px; border-radius: var(--radius); cursor: pointer; transition: all 0.15s; user-select: none; -webkit-tap-highlight-color: transparent; }
+.pin-btn:active { background: var(--honey); transform: scale(0.95); }
+.pin-btn.delete { font-size: 18px; color: var(--text2); }
+.pin-error { color: var(--red); text-align: center; margin-top: 16px; font-size: 14px; min-height: 20px; }
+
+/* ── NAV BAR ── */
+.navbar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg2); border-top: 1px solid var(--bg3); display: flex; z-index: 100; padding-bottom: env(safe-area-inset-bottom); }
+.nav-item { flex: 1; text-align: center; padding: 12px 4px 8px; cursor: pointer; transition: all 0.2s; user-select: none; -webkit-tap-highlight-color: transparent; }
+.nav-item .icon { font-size: 22px; }
+.nav-item .label { font-size: 10px; color: var(--text3); margin-top: 2px; }
+.nav-item.active .label { color: var(--honey); }
+.nav-item.active .icon { transform: scale(1.15); }
+
+/* ── BUTTONS ── */
+.btn { width: 100%; padding: 16px; border: none; border-radius: var(--radius); font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s; user-select: none; }
+.btn-primary { background: linear-gradient(135deg, var(--honey), var(--honey2)); color: #000; }
+.btn-primary:active { transform: scale(0.98); }
+.btn-success { background: var(--green); color: #fff; }
+.btn-danger { background: var(--red); color: #fff; }
+.btn-outline { background: transparent; border: 1px solid var(--bg3); color: var(--text); }
+.btn-sm { padding: 10px 16px; font-size: 14px; width: auto; border-radius: 10px; }
+.btn-row { display: flex; gap: 10px; margin-top: 12px; }
+.btn-row .btn { flex: 1; }
+
+/* ── FORM INPUTS ── */
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 13px; color: var(--text2); margin-bottom: 6px; display: block; }
+.form-input { width: 100%; padding: 14px 16px; background: var(--bg3); border: 1px solid transparent; border-radius: 12px; color: var(--text); font-size: 16px; outline: none; transition: border-color 0.2s; }
+.form-input:focus { border-color: var(--honey); }
+select.form-input { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394A3B8' d='M6 8L1 3h10z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+
+/* ── LEADERBOARD ── */
+.lb-item { display: flex; align-items: center; padding: 14px; background: var(--bg2); border-radius: 12px; margin-bottom: 8px; }
+.lb-rank { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; margin-right: 14px; flex-shrink: 0; }
+.lb-rank.gold { background: linear-gradient(135deg, #F59E0B, #D97706); color: #000; }
+.lb-rank.silver { background: linear-gradient(135deg, #9CA3AF, #6B7280); color: #fff; }
+.lb-rank.bronze { background: linear-gradient(135deg, #D97706, #92400E); color: #fff; }
+.lb-rank.normal { background: var(--bg3); color: var(--text2); }
+.lb-info { flex: 1; }
+.lb-name { font-weight: 600; font-size: 15px; }
+.lb-detail { font-size: 12px; color: var(--text2); margin-top: 2px; }
+.lb-amount { text-align: right; }
+.lb-amount .value { font-weight: 700; color: var(--honey); font-size: 16px; }
+.lb-amount .sub { font-size: 11px; color: var(--text3); }
+.lb-me { border: 1px solid var(--honey); }
+
+/* ── PENDING ITEMS ── */
+.pending-item { background: var(--bg2); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; }
+.pending-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px; }
+.pending-guide { font-weight: 700; font-size: 16px; }
+.pending-amount { font-weight: 700; color: var(--honey); font-size: 18px; }
+.pending-details { font-size: 13px; color: var(--text2); line-height: 1.6; }
+.pending-photo { width: 100%; border-radius: 10px; margin: 10px 0; max-height: 200px; object-fit: cover; }
+
+/* ── PAYMENT ITEMS ── */
+.payment-item { display: flex; align-items: center; justify-content: space-between; background: var(--bg2); border-radius: 12px; padding: 14px 16px; margin-bottom: 8px; }
+.payment-name { font-weight: 600; }
+.payment-amount { font-weight: 700; color: var(--honey); }
+.payment-sub { font-size: 12px; color: var(--text2); }
+
+/* ── TABS ── */
+.tabs { display: flex; background: var(--bg2); border-radius: 12px; padding: 4px; margin-bottom: 20px; }
+.tab { flex: 1; text-align: center; padding: 10px; border-radius: 10px; font-size: 13px; font-weight: 600; color: var(--text3); cursor: pointer; transition: all 0.2s; }
+.tab.active { background: var(--honey); color: #000; }
+
+/* ── CAMERA ── */
+.camera-area { background: var(--bg3); border: 2px dashed var(--text3); border-radius: var(--radius); padding: 40px 20px; text-align: center; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden; }
+.camera-area:active { border-color: var(--honey); }
+.camera-icon { font-size: 48px; margin-bottom: 10px; }
+.camera-text { color: var(--text2); font-size: 14px; }
+.camera-area img { width: 100%; border-radius: 10px; }
+.camera-input { display: none; }
+
+/* ── PROGRESS BAR ── */
+.progress-bar { background: var(--bg3); border-radius: 8px; height: 12px; overflow: hidden; margin-top: 8px; }
+.progress-fill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, var(--honey2), var(--honey)); transition: width 0.6s ease; }
+
+/* ── TOAST ── */
+.toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--green); color: #fff; padding: 12px 24px; border-radius: 12px; font-weight: 600; font-size: 14px; z-index: 200; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.toast.show { opacity: 1; }
+.toast.error { background: var(--red); }
+
+/* ── LOADING ── */
+.loading { text-align: center; padding: 40px; color: var(--text2); }
+.spinner { width: 36px; height: 36px; border: 3px solid var(--bg3); border-top-color: var(--honey); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 12px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── CONFETTI ── */
+@keyframes confetti-fall { 0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
+.confetti { position: fixed; top: 0; width: 10px; height: 10px; z-index: 300; animation: confetti-fall 3s ease-out forwards; }
+
+/* ── MISC ── */
+.section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+.badge-pending { background: #F59E0B33; color: var(--honey); }
+.badge-approved { background: #10B98133; color: var(--green); }
+.badge-rejected { background: #EF444433; color: var(--red); }
+.badge-paid { background: #3B82F633; color: var(--blue); }
+.divider { height: 1px; background: var(--bg3); margin: 20px 0; }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--text3); }
+.empty-icon { font-size: 48px; margin-bottom: 12px; }
+.mt-12 { margin-top: 12px; }
+.mb-20 { margin-bottom: 20px; }
+.text-center { text-align: center; }
+.text-honey { color: var(--honey); }
+.text-green { color: var(--green); }
+.text-red { color: var(--red); }
+.text-muted { color: var(--text2); }
+.fw-700 { font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN SCREEN ═══════════════ -->
+<div id="screen-login" class="screen active">
+  <div class="header" style="margin-top: 60px;">
+    <div class="logo">🐝</div>
+    <h1>Tierra Maya</h1>
+    <div class="subtitle">Ingresa tu PIN</div>
+  </div>
+  <div class="pin-display" id="pin-display">
+    <div class="pin-dot" id="dot-0"></div>
+    <div class="pin-dot" id="dot-1"></div>
+    <div class="pin-dot" id="dot-2"></div>
+    <div class="pin-dot" id="dot-3"></div>
+  </div>
+  <div class="pin-grid">
+    <button class="pin-btn" onclick="pinPress('1')">1</button>
+    <button class="pin-btn" onclick="pinPress('2')">2</button>
+    <button class="pin-btn" onclick="pinPress('3')">3</button>
+    <button class="pin-btn" onclick="pinPress('4')">4</button>
+    <button class="pin-btn" onclick="pinPress('5')">5</button>
+    <button class="pin-btn" onclick="pinPress('6')">6</button>
+    <button class="pin-btn" onclick="pinPress('7')">7</button>
+    <button class="pin-btn" onclick="pinPress('8')">8</button>
+    <button class="pin-btn" onclick="pinPress('9')">9</button>
+    <button class="pin-btn delete" onclick="pinDelete()">&#9003;</button>
+    <button class="pin-btn" onclick="pinPress('0')">0</button>
+    <button class="pin-btn delete" onclick="pinClear()">C</button>
+  </div>
+  <div class="pin-error" id="pin-error"></div>
+</div>
+
+<!-- ═══════════════ GUIDE DASHBOARD ═══════════════ -->
+<div id="screen-dashboard" class="screen">
+  <div class="header">
+    <h1>🐝 Hola, <span id="dash-name"></span></h1>
+    <div class="subtitle" id="dash-date"></div>
+  </div>
+
+  <!-- Commissions Summary -->
+  <div class="card card-highlight">
+    <div class="card-title">Mi Comisión Este Mes</div>
+    <div class="card-value text-honey" id="dash-month-comm">$0.00</div>
+    <div class="card-small" id="dash-month-comm-mxn">$0 MXN</div>
+  </div>
+
+  <div class="card-row">
+    <div class="card">
+      <div class="card-title">Esta Semana</div>
+      <div class="card-value" style="font-size: 22px;" id="dash-week-comm">$0.00</div>
+      <div class="card-small" id="dash-week-sales">0 ventas</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Hoy</div>
+      <div class="card-value" style="font-size: 22px;" id="dash-today-comm">$0.00</div>
+      <div class="card-small" id="dash-today-sales">0 ventas</div>
+    </div>
+  </div>
+
+  <!-- Weekly Goal -->
+  <div class="card">
+    <div class="card-title">🎯 Meta Semanal</div>
+    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+      <span class="fw-700" id="dash-goal-current">$0</span>
+      <span class="text-muted" style="font-size: 13px;">de <span id="dash-goal-target">$500</span></span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="dash-goal-bar" style="width: 0%;"></div>
+    </div>
+  </div>
+
+  <!-- Channel Breakdown -->
+  <div class="card">
+    <div class="card-title">Desglose del Mes</div>
+    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--bg3);">
+      <span>🚢 Celebrity (10%)</span>
+      <span class="fw-700" id="dash-cel-comm">$0.00</span>
+    </div>
+    <div style="display: flex; justify-content: space-between; padding: 8px 0;">
+      <span>🌐 Visit (15%)</span>
+      <span class="fw-700" id="dash-visit-comm">$0.00</span>
+    </div>
+  </div>
+
+  <!-- Pending -->
+  <div class="card" id="dash-pending-card" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span>⏳ Ventas pendientes de aprobación</span>
+      <span class="badge badge-pending" id="dash-pending-count">0</span>
+    </div>
+  </div>
+
+  <!-- Unpaid -->
+  <div class="card" id="dash-unpaid-card" style="display: none;">
+    <div class="card-title">💰 Por Cobrar</div>
+    <div class="card-value" style="font-size: 22px;" id="dash-unpaid">$0.00</div>
+    <div class="card-small" id="dash-unpaid-mxn">$0 MXN</div>
+  </div>
+</div>
+
+<!-- ═══════════════ NEW SALE ═══════════════ -->
+<div id="screen-newsale" class="screen">
+  <div class="header">
+    <h1>📸 Nueva Venta</h1>
+    <div class="subtitle">Toma foto de la nota o ingresa manualmente</div>
+  </div>
+
+  <!-- Camera -->
+  <div class="camera-area" id="camera-area" onclick="document.getElementById('camera-input').click()">
+    <div id="camera-preview-container">
+      <div class="camera-icon">📷</div>
+      <div class="camera-text">Toca para tomar foto de la nota</div>
+    </div>
+    <input type="file" accept="image/*" capture="environment" class="camera-input" id="camera-input" onchange="handlePhoto(this)">
+  </div>
+
+  <div id="ai-loading" style="display: none;" class="loading">
+    <div class="spinner"></div>
+    <div>🐝 Leyendo nota con IA...</div>
+  </div>
+
+  <!-- Form -->
+  <div id="sale-form" style="margin-top: 20px;">
+    <div class="form-group">
+      <label class="form-label">Fecha</label>
+      <input type="date" class="form-input" id="sale-date">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Canal</label>
+      <select class="form-input" id="sale-channel">
+        <option value="Celebrity">🚢 Celebrity (10%)</option>
+        <option value="Visit">🌐 Visit Directo (15%)</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Artículos vendidos</label>
+      <input type="text" class="form-input" id="sale-items" placeholder="Apis G., Salero, Servilletero...">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Total (USD)</label>
+      <input type="number" class="form-input" id="sale-total" placeholder="0.00" step="0.01" inputmode="decimal">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label"># de Nota</label>
+      <input type="text" class="form-input" id="sale-note-num" placeholder="637476">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Método de pago</label>
+      <select class="form-input" id="sale-payment">
+        <option value="Cash">💵 Efectivo</option>
+        <option value="Card">💳 Tarjeta</option>
+      </select>
+    </div>
+
+    <div id="sale-commission-preview" class="card card-highlight" style="display: none;">
+      <div class="card-title">Tu comisión por esta venta</div>
+      <div class="card-value text-honey" id="sale-comm-preview">$0.00</div>
+    </div>
+
+    <button class="btn btn-primary" onclick="submitSale()" id="btn-submit-sale">
+      ✅ Registrar Venta
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════ LEADERBOARD ═══════════════ -->
+<div id="screen-leaderboard" class="screen">
+  <div class="header">
+    <h1>🏆 Leaderboard</h1>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="switchLBTab('weekly')">Semana</div>
+    <div class="tab" onclick="switchLBTab('monthly')">Mes</div>
+  </div>
+
+  <div id="lb-list"></div>
+</div>
+
+<!-- ═══════════════ MY SALES HISTORY ═══════════════ -->
+<div id="screen-history" class="screen">
+  <div class="header">
+    <h1>📋 Mis Ventas</h1>
+  </div>
+  <div id="history-list"></div>
+</div>
+
+<!-- ═══════════════ ADMIN DASHBOARD ═══════════════ -->
+<div id="screen-admin" class="screen">
+  <div class="header">
+    <h1>🐝 Admin Panel</h1>
+    <div class="subtitle">Hola, <span id="admin-name"></span></div>
+  </div>
+
+  <div class="card card-highlight">
+    <div class="card-title">Revenue Total del Mes</div>
+    <div class="card-value text-honey" id="admin-revenue">$0.00</div>
+    <div class="card-small" id="admin-comm-total">Comisiones: $0.00 USD</div>
+  </div>
+
+  <div class="card-row">
+    <div class="card">
+      <div class="card-title">🚢 Celebrity</div>
+      <div class="card-value" style="font-size: 20px;" id="admin-cel-rev">$0</div>
+      <div class="card-small" id="admin-cel-count">0 ventas</div>
+    </div>
+    <div class="card">
+      <div class="card-title">🌐 Visit</div>
+      <div class="card-value" style="font-size: 20px;" id="admin-visit-rev">$0</div>
+      <div class="card-small" id="admin-visit-count">0 ventas</div>
+    </div>
+  </div>
+
+  <!-- Pending Approvals -->
+  <div class="card" id="admin-pending-card" onclick="showScreen('screen-pending')" style="cursor:pointer;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span class="fw-700">⏳ Ventas Pendientes</span>
+      <span class="badge badge-pending" id="admin-pending-count">0</span>
+    </div>
+  </div>
+
+  <!-- Payments Due -->
+  <div class="card" onclick="showScreen('screen-payments')" style="cursor:pointer;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <span class="fw-700">💰 Pagos Pendientes</span>
+      <span class="text-honey fw-700" id="admin-unpaid-total">$0 MXN</span>
+    </div>
+  </div>
+
+  <!-- Top Products -->
+  <div class="card">
+    <div class="card-title">📦 Productos Más Vendidos</div>
+    <div id="admin-products"></div>
+  </div>
+
+  <!-- Quick Actions -->
+  <div class="section-title mt-12">Acciones Rápidas</div>
+  <button class="btn btn-outline mb-20" onclick="showScreen('screen-pending')">📋 Aprobar Ventas</button>
+  <button class="btn btn-outline mb-20" onclick="showScreen('screen-payments')">💰 Gestionar Pagos</button>
+  <button class="btn btn-outline mb-20" onclick="showScreen('screen-leaderboard')">🏆 Ver Leaderboard</button>
+  <button class="btn btn-outline mb-20" onclick="logout()" style="border-color: var(--red); color: var(--red);">🚪 Cerrar Sesión</button>
+</div>
+
+<!-- ═══════════════ PENDING APPROVALS ═══════════════ -->
+<div id="screen-pending" class="screen">
+  <div class="header">
+    <h1>⏳ Ventas Pendientes</h1>
+    <div class="subtitle">Aprueba o rechaza ventas</div>
+  </div>
+  <div id="pending-list"></div>
+</div>
+
+<!-- ═══════════════ PAYMENTS ═══════════════ -->
+<div id="screen-payments" class="screen">
+  <div class="header">
+    <h1>💰 Pagos</h1>
+    <div class="subtitle">Comisiones por pagar</div>
+  </div>
+  <div id="payments-list"></div>
+</div>
+
+<!-- ═══════════════ BOTTOM NAV ═══════════════ -->
+<div class="navbar" id="navbar" style="display: none;">
+  <!-- Populated by JS based on role -->
+</div>
+
+<!-- ═══════════════ TOAST ═══════════════ -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// ⚙️ CONFIG - CHANGE THIS AFTER DEPLOYING
+// ══════════════════════════════════════════════
+const API_URL = 'https://script.google.com/macros/s/AKfycbzlIFX1CeuBL0AvQ6Yo_EIN3gkos0l-I3AaLbghJIXl-pR1AJLX5zXWM4cMcEaiVc-2/exec';
+
+// ══════════════════════════════════════════════
+// 🗄️ STATE
+// ══════════════════════════════════════════════
+let currentUser = null;   // { name, role, pin }
+let currentScreen = 'screen-login';
+let pinValue = '';
+let photoBase64 = null;
+let lbTab = 'weekly';
+let config = { celebrity_commission: 0.10, visit_commission: 0.15, exchange_rate: 16.5, weekly_goal: 500 };
+
+// ══════════════════════════════════════════════
+// 🔐 PIN LOGIN
+// ══════════════════════════════════════════════
+function pinPress(num) {
+  if (pinValue.length >= 4) return;
+  pinValue += num;
+  updatePinDots();
+  if (pinValue.length === 4) {
+    setTimeout(() => doLogin(pinValue), 200);
+  }
+}
+
+function pinDelete() {
+  pinValue = pinValue.slice(0, -1);
+  updatePinDots();
+}
+
+function pinClear() {
+  pinValue = '';
+  updatePinDots();
+  document.getElementById('pin-error').textContent = '';
+}
+
+function updatePinDots() {
+  for (let i = 0; i < 4; i++) {
+    const dot = document.getElementById('dot-' + i);
+    dot.classList.toggle('filled', i < pinValue.length);
+  }
+}
+
+async function doLogin(pin) {
+  document.getElementById('pin-error').textContent = 'Verificando...';
+
+  try {
+    const data = await apiGet('login', { pin });
+    if (data.error) {
+      document.getElementById('pin-error').textContent = '❌ PIN inválido';
+      pinValue = '';
+      updatePinDots();
+      vibrate();
+      return;
+    }
+
+    currentUser = data;
+    document.getElementById('pin-error').textContent = '';
+
+    // Load config
+    try {
+      const cfg = await apiGet('config');
+      if (!cfg.error) config = cfg;
+    } catch(e) {}
+
+    if (currentUser.role === 'Admin') {
+      setupAdminNav();
+      showScreen('screen-admin');
+      loadAdminDashboard();
+    } else {
+      setupGuideNav();
+      showScreen('screen-dashboard');
+      loadGuideDashboard();
+    }
+  } catch (err) {
+    document.getElementById('pin-error').textContent = '❌ Error de conexión';
+    pinValue = '';
+    updatePinDots();
+  }
+}
+
+function logout() {
+  currentUser = null;
+  pinValue = '';
+  updatePinDots();
+  document.getElementById('navbar').style.display = 'none';
+  showScreen('screen-login');
+}
+
+// ══════════════════════════════════════════════
+// 🧭 NAVIGATION
+// ══════════════════════════════════════════════
+function setupGuideNav() {
+  document.getElementById('navbar').innerHTML = `
+    <div class="nav-item active" onclick="navTo('screen-dashboard')">
+      <div class="icon">📊</div><div class="label">Dashboard</div>
+    </div>
+    <div class="nav-item" onclick="navTo('screen-newsale')">
+      <div class="icon">📸</div><div class="label">Venta</div>
+    </div>
+    <div class="nav-item" onclick="navTo('screen-leaderboard')">
+      <div class="icon">🏆</div><div class="label">Ranking</div>
+    </div>
+    <div class="nav-item" onclick="navTo('screen-history')">
+      <div class="icon">📋</div><div class="label">Historial</div>
+    </div>
+  `;
+  document.getElementById('navbar').style.display = 'flex';
+}
+
+function setupAdminNav() {
+  document.getElementById('navbar').innerHTML = `
+    <div class="nav-item active" onclick="navTo('screen-admin')">
+      <div class="icon">📊</div><div class="label">Admin</div>
+    </div>
+    <div class="nav-item" onclick="navTo('screen-pending')">
+      <div class="icon">⏳</div><div class="label">Pendientes</div>
+    </div>
+    <div class="nav-item" onclick="navTo('screen-payments')">
+      <div class="icon">💰</div><div class="label">Pagos</div>
+    </div>
+    <div class="nav-item" onclick="navTo('screen-leaderboard')">
+      <div class="icon">🏆</div><div class="label">Ranking</div>
+    </div>
+  `;
+  document.getElementById('navbar').style.display = 'flex';
+}
+
+function navTo(screenId) {
+  showScreen(screenId);
+  // Update nav active state
+  document.querySelectorAll('.nav-item').forEach(item => {
+    item.classList.toggle('active', item.getAttribute('onclick').includes(screenId));
+  });
+  // Load data for screen
+  if (screenId === 'screen-dashboard') loadGuideDashboard();
+  if (screenId === 'screen-admin') loadAdminDashboard();
+  if (screenId === 'screen-leaderboard') loadLeaderboard();
+  if (screenId === 'screen-history') loadHistory();
+  if (screenId === 'screen-pending') loadPending();
+  if (screenId === 'screen-payments') loadPayments();
+  if (screenId === 'screen-newsale') initNewSale();
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  currentScreen = id;
+  window.scrollTo(0, 0);
+}
+
+// ══════════════════════════════════════════════
+// 📊 GUIDE DASHBOARD
+// ══════════════════════════════════════════════
+async function loadGuideDashboard() {
+  const el = (id) => document.getElementById(id);
+  el('dash-name').textContent = currentUser.name;
+  el('dash-date').textContent = formatDateNice(new Date());
+
+  try {
+    const data = await apiGet('dashboard', { guide: currentUser.name });
+    if (data.error) return;
+
+    el('dash-month-comm').textContent = '$' + data.month_data.total_commission_usd.toFixed(2);
+    el('dash-month-comm-mxn').textContent = '$' + numberWithCommas(data.month_data.total_commission_mxn.toFixed(0)) + ' MXN';
+    el('dash-week-comm').textContent = '$' + data.week.total_commission_usd.toFixed(2);
+    el('dash-week-sales').textContent = data.week.num_sales + ' ventas';
+    el('dash-today-comm').textContent = '$' + data.today.total_commission_usd.toFixed(2);
+    el('dash-today-sales').textContent = data.today.num_sales + ' ventas';
+
+    // Goal
+    const goal = data.weekly_goal || 500;
+    const weekSales = data.week.total_sales;
+    const pct = Math.min((weekSales / goal) * 100, 100);
+    el('dash-goal-current').textContent = '$' + weekSales.toFixed(0);
+    el('dash-goal-target').textContent = '$' + goal;
+    el('dash-goal-bar').style.width = pct + '%';
+
+    // Channel breakdown
+    el('dash-cel-comm').textContent = '$' + data.month_data.celebrity_commission.toFixed(2);
+    el('dash-visit-comm').textContent = '$' + data.month_data.visit_commission.toFixed(2);
+
+    // Pending
+    if (data.pending_count > 0) {
+      el('dash-pending-card').style.display = 'block';
+      el('dash-pending-count').textContent = data.pending_count;
+    } else {
+      el('dash-pending-card').style.display = 'none';
+    }
+
+    // Unpaid
+    if (data.unpaid_commission_usd > 0) {
+      el('dash-unpaid-card').style.display = 'block';
+      el('dash-unpaid').textContent = '$' + data.unpaid_commission_usd.toFixed(2) + ' USD';
+      el('dash-unpaid-mxn').textContent = '$' + numberWithCommas(data.unpaid_commission_mxn.toFixed(0)) + ' MXN';
+    }
+
+    // Confetti if goal met
+    if (pct >= 100) setTimeout(confetti, 500);
+
+  } catch (err) {
+    console.error('Dashboard error:', err);
+  }
+}
+
+// ══════════════════════════════════════════════
+// 📸 NEW SALE
+// ══════════════════════════════════════════════
+function initNewSale() {
+  document.getElementById('sale-date').value = new Date().toISOString().split('T')[0];
+  document.getElementById('sale-items').value = '';
+  document.getElementById('sale-total').value = '';
+  document.getElementById('sale-note-num').value = '';
+  document.getElementById('sale-commission-preview').style.display = 'none';
+  photoBase64 = null;
+  document.getElementById('camera-preview-container').innerHTML = `
+    <div class="camera-icon">📷</div>
+    <div class="camera-text">Toca para tomar foto de la nota</div>
+  `;
+
+  // Commission preview on total change
+  document.getElementById('sale-total').oninput = updateCommPreview;
+  document.getElementById('sale-channel').onchange = updateCommPreview;
+}
+
+function updateCommPreview() {
+  const total = parseFloat(document.getElementById('sale-total').value) || 0;
+  const channel = document.getElementById('sale-channel').value;
+  const rate = channel === 'Celebrity' ? config.celebrity_commission : config.visit_commission;
+  const comm = total * rate;
+
+  if (total > 0) {
+    document.getElementById('sale-commission-preview').style.display = 'block';
+    document.getElementById('sale-comm-preview').textContent = '$' + comm.toFixed(2) + ' USD';
+  } else {
+    document.getElementById('sale-commission-preview').style.display = 'none';
+  }
+}
+
+async function handlePhoto(input) {
+  const file = input.files[0];
+  if (!file) return;
+
+  // Show preview
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    document.getElementById('camera-preview-container').innerHTML =
+      `<img src="${e.target.result}" style="width:100%; border-radius:10px;">`;
+
+    // Compress and get base64
+    photoBase64 = await compressImage(e.target.result, 800, 0.7);
+
+    // Send to AI for analysis
+    document.getElementById('ai-loading').style.display = 'block';
+    try {
+      const result = await apiPost({ action: 'analyze', photo_base64: photoBase64 });
+      if (result.success && result.extracted) {
+        const d = result.extracted;
+        if (d.date) document.getElementById('sale-date').value = d.date;
+        if (d.channel) document.getElementById('sale-channel').value = d.channel;
+        if (d.items) document.getElementById('sale-items').value = d.items;
+        if (d.total) document.getElementById('sale-total').value = d.total;
+        if (d.note_number) document.getElementById('sale-note-num').value = d.note_number;
+        if (d.payment_method) {
+          document.getElementById('sale-payment').value =
+            d.payment_method.toLowerCase().includes('cash') ? 'Cash' : 'Card';
+        }
+        updateCommPreview();
+        showToast('🐝 IA leyó la nota correctamente');
+      } else {
+        showToast('No se pudo leer la nota. Ingresa manualmente.', true);
+      }
+    } catch (err) {
+      showToast('Error de IA. Ingresa manualmente.', true);
+    }
+    document.getElementById('ai-loading').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+async function submitSale() {
+  const total = parseFloat(document.getElementById('sale-total').value);
+  if (!total || total <= 0) {
+    showToast('Ingresa el total de la venta', true);
+    return;
+  }
+
+  const btn = document.getElementById('btn-submit-sale');
+  btn.textContent = 'Enviando...';
+  btn.disabled = true;
+
+  try {
+    const data = {
+      action: 'submit',
+      guide: currentUser.name,
+      date: document.getElementById('sale-date').value,
+      channel: document.getElementById('sale-channel').value,
+      items: document.getElementById('sale-items').value,
+      total: total,
+      note_number: document.getElementById('sale-note-num').value,
+      payment_method: document.getElementById('sale-payment').value,
+      photo_base64: photoBase64 || '',
+    };
+
+    const result = await apiPost(data);
+    if (result.success) {
+      showToast('✅ Venta registrada!');
+      confetti();
+      setTimeout(() => navTo('screen-dashboard'), 1500);
+    } else {
+      showToast(result.error || 'Error al registrar', true);
+    }
+  } catch (err) {
+    showToast('Error de conexión', true);
+  }
+
+  btn.textContent = '✅ Registrar Venta';
+  btn.disabled = false;
+}
+
+// ══════════════════════════════════════════════
+// 🏆 LEADERBOARD
+// ══════════════════════════════════════════════
+async function loadLeaderboard() {
+  const list = document.getElementById('lb-list');
+  list.innerHTML = '<div class="loading"><div class="spinner"></div>Cargando ranking...</div>';
+
+  try {
+    const data = await apiGet('leaderboard');
+    if (data.error) { list.innerHTML = '<div class="empty-state">Error cargando datos</div>'; return; }
+
+    renderLeaderboard(data);
+  } catch (err) {
+    list.innerHTML = '<div class="empty-state">Error de conexión</div>';
+  }
+}
+
+function switchLBTab(tab) {
+  lbTab = tab;
+  document.querySelectorAll('#screen-leaderboard .tab').forEach(t => t.classList.remove('active'));
+  event.target.classList.add('active');
+  loadLeaderboard();
+}
+
+function renderLeaderboard(data) {
+  const items = lbTab === 'weekly' ? data.weekly : data.monthly;
+  const list = document.getElementById('lb-list');
+
+  if (!items || items.length === 0) {
+    list.innerHTML = '<div class="empty-state"><div class="empty-icon">🏆</div>No hay datos todavía</div>';
+    return;
+  }
+
+  list.innerHTML = items.map((g, i) => {
+    const rank = i + 1;
+    const rankClass = rank === 1 ? 'gold' : rank === 2 ? 'silver' : rank === 3 ? 'bronze' : 'normal';
+    const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : rank;
+    const isMe = currentUser && g.name === currentUser.name;
+
+    return `
+      <div class="lb-item ${isMe ? 'lb-me' : ''}">
+        <div class="lb-rank ${rankClass}">${medal}</div>
+        <div class="lb-info">
+          <div class="lb-name">${g.name} ${isMe ? '(Tú)' : ''}</div>
+          <div class="lb-detail">${g.num_sales} ventas · $${numberWithCommas(g.total_sales.toFixed(0))} vendido</div>
+        </div>
+        <div class="lb-amount">
+          <div class="value">$${g.commission_usd.toFixed(2)}</div>
+          <div class="sub">$${numberWithCommas(g.commission_mxn.toFixed(0))} MXN</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════
+// 📋 HISTORY
+// ══════════════════════════════════════════════
+async function loadHistory() {
+  const list = document.getElementById('history-list');
+  list.innerHTML = '<div class="loading"><div class="spinner"></div>Cargando...</div>';
+
+  try {
+    const data = await apiGet('sales', { guide: currentUser.name });
+    const sales = (data.sales || []).reverse();
+
+    if (sales.length === 0) {
+      list.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div>No hay ventas registradas</div>';
+      return;
+    }
+
+    list.innerHTML = sales.map(s => {
+      const statusClass = s.status === 'Aprobado' ? 'badge-approved' :
+                          s.status === 'Rechazado' ? 'badge-rejected' : 'badge-pending';
+      const rate = s.channel === 'Celebrity' ? config.celebrity_commission : config.visit_commission;
+      const comm = (s.total * rate).toFixed(2);
+
+      return `
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div>
+              <div class="fw-700">${s.channel === 'Celebrity' ? '🚢' : '🌐'} ${s.channel}</div>
+              <div class="text-muted" style="font-size: 13px;">${s.date} · Nota #${s.note_number || '-'}</div>
+            </div>
+            <span class="badge ${statusClass}">${s.status}</span>
+          </div>
+          <div style="margin-top: 8px; font-size: 14px; color: var(--text2);">${s.items || 'Sin detalle'}</div>
+          <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+            <span>Venta: <strong>$${s.total.toFixed(2)}</strong></span>
+            <span>Comisión: <strong class="text-honey">$${comm}</strong></span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch (err) {
+    list.innerHTML = '<div class="empty-state">Error de conexión</div>';
+  }
+}
+
+// ══════════════════════════════════════════════
+// 🔧 ADMIN: DASHBOARD
+// ══════════════════════════════════════════════
+async function loadAdminDashboard() {
+  document.getElementById('admin-name').textContent = currentUser.name;
+
+  try {
+    const [analytics, pending, payments] = await Promise.all([
+      apiGet('analytics'),
+      apiGet('pending'),
+      apiGet('payments'),
+    ]);
+
+    if (!analytics.error) {
+      document.getElementById('admin-revenue').textContent = '$' + numberWithCommas(analytics.total_revenue.toFixed(2));
+      document.getElementById('admin-comm-total').textContent =
+        'Comisiones: $' + analytics.total_commission_usd.toFixed(2) + ' USD ($' +
+        numberWithCommas(analytics.total_commission_mxn.toFixed(0)) + ' MXN)';
+      document.getElementById('admin-cel-rev').textContent = '$' + numberWithCommas(analytics.celebrity.revenue.toFixed(0));
+      document.getElementById('admin-cel-count').textContent = analytics.celebrity.sales + ' ventas';
+      document.getElementById('admin-visit-rev').textContent = '$' + numberWithCommas(analytics.visit.revenue.toFixed(0));
+      document.getElementById('admin-visit-count').textContent = analytics.visit.sales + ' ventas';
+      document.getElementById('admin-unpaid-total').textContent = '$' + numberWithCommas(analytics.unpaid_commission_mxn.toFixed(0)) + ' MXN';
+
+      // Products
+      const prodList = document.getElementById('admin-products');
+      if (analytics.top_products && analytics.top_products.length > 0) {
+        prodList.innerHTML = analytics.top_products.map((p, i) =>
+          `<div style="display: flex; justify-content: space-between; padding: 6px 0; ${i < analytics.top_products.length - 1 ? 'border-bottom: 1px solid var(--bg3);' : ''}">
+            <span>${p.name}</span>
+            <span class="fw-700">${p.count}x</span>
+          </div>`
+        ).join('');
+      } else {
+        prodList.innerHTML = '<div class="text-muted">Sin datos</div>';
+      }
+    }
+
+    if (!pending.error) {
+      document.getElementById('admin-pending-count').textContent = pending.pending.length;
+    }
+  } catch (err) {
+    console.error('Admin dashboard error:', err);
+  }
+}
+
+// ══════════════════════════════════════════════
+// ⏳ ADMIN: PENDING APPROVALS
+// ══════════════════════════════════════════════
+async function loadPending() {
+  const list = document.getElementById('pending-list');
+  list.innerHTML = '<div class="loading"><div class="spinner"></div>Cargando...</div>';
+
+  try {
+    const data = await apiGet('pending');
+    const items = data.pending || [];
+
+    if (items.length === 0) {
+      list.innerHTML = '<div class="empty-state"><div class="empty-icon">✅</div>No hay ventas pendientes</div>';
+      return;
+    }
+
+    list.innerHTML = items.map(s => {
+      const rate = s.channel === 'Celebrity' ? config.celebrity_commission : config.visit_commission;
+      const pctLabel = s.channel === 'Celebrity' ? '10%' : '15%';
+
+      return `
+        <div class="pending-item" id="pending-${s.sale_id}">
+          <div class="pending-header">
+            <div>
+              <div class="pending-guide">${s.guide}</div>
+              <div class="text-muted" style="font-size: 13px;">${s.date} · ${s.channel} (${pctLabel})</div>
+            </div>
+            <div class="pending-amount">$${s.total.toFixed(2)}</div>
+          </div>
+          <div class="pending-details">
+            ${s.items ? '📦 ' + s.items + '<br>' : ''}
+            ${s.note_number ? '🧾 Nota #' + s.note_number + '<br>' : ''}
+            ${s.payment_method ? '💵 ' + s.payment_method : ''}
+          </div>
+          ${s.photo_link ? `<a href="${s.photo_link}" target="_blank"><img src="${s.photo_link}" class="pending-photo" onerror="this.style.display='none'"></a>` : ''}
+          <div class="btn-row">
+            <button class="btn btn-success btn-sm" onclick="approveSale('${s.sale_id}')">✅ Aprobar</button>
+            <button class="btn btn-danger btn-sm" onclick="rejectSale('${s.sale_id}')">❌ Rechazar</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  } catch (err) {
+    list.innerHTML = '<div class="empty-state">Error de conexión</div>';
+  }
+}
+
+async function approveSale(saleId) {
+  try {
+    const result = await apiPost({ action: 'approve', sale_id: saleId, admin_name: currentUser.name });
+    if (result.success) {
+      document.getElementById('pending-' + saleId).remove();
+      showToast('✅ Venta aprobada');
+    }
+  } catch (err) {
+    showToast('Error', true);
+  }
+}
+
+async function rejectSale(saleId) {
+  try {
+    const result = await apiPost({ action: 'reject', sale_id: saleId, admin_name: currentUser.name });
+    if (result.success) {
+      document.getElementById('pending-' + saleId).remove();
+      showToast('❌ Venta rechazada');
+    }
+  } catch (err) {
+    showToast('Error', true);
+  }
+}
+
+// ══════════════════════════════════════════════
+// 💰 ADMIN: PAYMENTS
+// ══════════════════════════════════════════════
+async function loadPayments() {
+  const list = document.getElementById('payments-list');
+  list.innerHTML = '<div class="loading"><div class="spinner"></div>Cargando...</div>';
+
+  try {
+    const data = await apiGet('payments');
+    const items = (data.payments || []).filter(p => p.unpaid_usd > 0);
+
+    if (items.length === 0) {
+      list.innerHTML = '<div class="empty-state"><div class="empty-icon">✅</div>Todo pagado!</div>';
+      return;
+    }
+
+    list.innerHTML = items.map(p => `
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div class="fw-700">${p.guide}</div>
+            <div class="text-muted" style="font-size: 13px;">${p.unpaid_sales} ventas sin pagar</div>
+          </div>
+          <div style="text-align: right;">
+            <div class="text-honey fw-700">$${p.unpaid_usd.toFixed(2)} USD</div>
+            <div class="text-muted" style="font-size: 13px;">$${numberWithCommas(p.unpaid_mxn.toFixed(0))} MXN</div>
+          </div>
+        </div>
+        <button class="btn btn-success btn-sm mt-12" onclick="markPaid('${p.guide}', this)">
+          💰 Marcar como Pagado
+        </button>
+      </div>
+    `).join('');
+  } catch (err) {
+    list.innerHTML = '<div class="empty-state">Error de conexión</div>';
+  }
+}
+
+async function markPaid(guide, btn) {
+  btn.textContent = 'Procesando...';
+  btn.disabled = true;
+
+  try {
+    const result = await apiPost({ action: 'markpaid', guide: guide });
+    if (result.success) {
+      btn.closest('.card').style.opacity = '0.5';
+      btn.textContent = '✅ Pagado';
+      showToast('💰 ' + guide + ' marcado como pagado');
+    }
+  } catch (err) {
+    showToast('Error', true);
+    btn.textContent = '💰 Marcar como Pagado';
+    btn.disabled = false;
+  }
+}
+
+// ══════════════════════════════════════════════
+// 🌐 API CALLS
+// ══════════════════════════════════════════════
+async function apiGet(action, params = {}) {
+  const url = new URL(API_URL);
+  url.searchParams.set('action', action);
+  for (const [k, v] of Object.entries(params)) {
+    if (v !== undefined && v !== null) url.searchParams.set(k, v);
+  }
+
+  const response = await fetch(url.toString());
+  // Google Apps Script redirects, fetch follows automatically
+  return await response.json();
+}
+
+async function apiPost(data) {
+  const response = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain' }, // Apps Script quirk
+    body: JSON.stringify(data),
+  });
+  return await response.json();
+}
+
+// ══════════════════════════════════════════════
+// 🔧 UTILITIES
+// ══════════════════════════════════════════════
+function formatDateNice(date) {
+  const months = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  return days[date.getDay()] + ', ' + date.getDate() + ' de ' + months[date.getMonth()] + ' ' + date.getFullYear();
+}
+
+function numberWithCommas(x) {
+  return x.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+function showToast(msg, isError = false) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'toast show' + (isError ? ' error' : '');
+  setTimeout(() => toast.className = 'toast', 3000);
+}
+
+function vibrate() {
+  if (navigator.vibrate) navigator.vibrate(200);
+}
+
+function confetti() {
+  const colors = ['#F59E0B', '#10B981', '#3B82F6', '#EF4444', '#8B5CF6', '#EC4899'];
+  for (let i = 0; i < 40; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.background = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDelay = Math.random() * 1.5 + 's';
+    el.style.width = (Math.random() * 8 + 6) + 'px';
+    el.style.height = el.style.width;
+    el.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+}
+
+async function compressImage(dataUrl, maxWidth, quality) {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      let w = img.width, h = img.height;
+      if (w > maxWidth) { h = (maxWidth / w) * h; w = maxWidth; }
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      const result = canvas.toDataURL('image/jpeg', quality);
+      // Remove data:image/jpeg;base64, prefix
+      resolve(result.split(',')[1]);
+    };
+    img.src = dataUrl;
+  });
+}
+
+// ══════════════════════════════════════════════
+// 🚀 INIT
+// ══════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  // Set today's date on sale form
+  const dateInput = document.getElementById('sale-date');
+  if (dateInput) dateInput.value = new Date().toISOString().split('T')[0];
+});
+</script>
+</body>
+</html>
